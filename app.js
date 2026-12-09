@@ -46,7 +46,7 @@
     var man = T === 'QuanLyTrang' ? '/quanly/manifest.json' : '/manifest.json';
     var ten = T === 'QuanLyTrang' ? 'QL Huee Tini' : 'Huee Tini';
     var dau = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' +
-      '<title>' + TEN + '</title><meta name="theme-color" content="#33472A">' +
+      '<title>' + TEN + '</title><meta name="theme-color" content="#D3E4C5">' +
       '<link rel="manifest" href="' + man + '"><link rel="apple-touch-icon" href="/apple-touch-icon.png">' +
       '<link rel="icon" type="image/png" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">' +
       '<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="' + ten + '">';
@@ -69,7 +69,7 @@
   function baoMoi() {
     var d = document.createElement('div');
     d.textContent = 'Có bản mới của app · Bấm để cập nhật';
-    d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:99;background:#33472A;color:#F4ECD8;padding:10px 16px;border-radius:20px;font:600 14px -apple-system,Roboto,Arial,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer';
+    d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:99;background:#D3E4C5;color:#2F4A2A;padding:10px 16px;border-radius:20px;font:600 14px -apple-system,Roboto,Arial,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer';
     d.onclick = function () { location.reload(); };
     (document.body || document.documentElement).appendChild(d);
   }
