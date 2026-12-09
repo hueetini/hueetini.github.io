@@ -1,0 +1,18 @@
+name: icons
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in apple-touch-icon.png icon-192.png icon-512.png; do
+            [ -f "$f" ] || curl -sfL -o "$f" "https://raw.githubusercontent.com/huynhminh541/hueetini/main/$f"
+          done
+          file apple-touch-icon.png icon-192.png icon-512.png
+          git config user.name icons-bot
+          git config user.email icons-bot@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || (git commit -m "Them icon" && git push)
