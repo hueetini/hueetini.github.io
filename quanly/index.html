@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý Huee Tini</title>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="QL Huee Tini">
+<meta name="theme-color" content="#33472A">
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F4ECD8;color:#33472A;font-family:-apple-system,Roboto,Arial,sans-serif;text-align:center}img{width:120px;height:120px;border-radius:28px}a{margin-top:18px;background:#33472A;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700}</style>
+</head><body>
+<img src="../icon-192.png" alt="Huee Tini"><h2 style="margin:12px 0 0">QUẢN LÝ HUEE TINI</h2><p id="msg">Đang mở app quản lý…</p>
+<div id="hd" style="display:none;max-width:320px;line-height:1.5;padding:0 16px;text-align:left"><b>Cài app ra màn hình chính:</b><br>iPhone: mở bằng <b>Safari</b>, bấm nút Chia sẻ <b>⬆︎</b> → <b>Thêm vào MH chính</b>.<br>Android: mở bằng <b>Chrome</b>, bấm <b>⋮</b> → <b>Thêm vào màn hình chính</b>.<br>Lần sau bấm icon "QL Huee Tini" là vào thẳng trang quản lý.</div>
+<a id="go" href="https://script.google.com/macros/s/AKfycbxJVB3k5wti01S-Nalh_aoT3PE6CYlSufgm538ek0m5jeoEvwjDyL_zedHVyIEwExI/exec?trang=quanly">Mở app quản lý</a>
+<script>
+var da = localStorage.getItem('daMoQL') && location.search.indexOf('cai') < 0;
+localStorage.setItem('daMoQL', '1');
+if (da) setTimeout(function(){ location.replace(document.getElementById('go').href); }, 200);
+else { document.getElementById('msg').style.display = 'none'; document.getElementById('hd').style.display = 'block'; }
+</script>
+</body></html>
