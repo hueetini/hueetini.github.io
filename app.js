@@ -1,11 +1,14 @@
 /* Huee Tini – nạp giao diện app từ Google Apps Script, nhớ sẵn trong máy để mở tức thì.
- * Mỗi trang đặt window.TRANG = 'Index' | 'QuanLyTrang' | 'PhongHopTrang' | 'XepLichTrang' rồi nạp file này.
+ * Mỗi trang đặt window.TRANG = 'Index' | 'QuanLyTrang' | 'PhongHopTrang' | 'XepLichTrang' | 'GiaoCa' rồi nạp file này.
+ * GiaoCa lấy từ dự án Apps Script trang giao ca (EXEC_GC), các trang khác từ dự án app ca trưởng.
  * Số liệu gọi qua cổng doPost của Apps Script (google.script.run giả lập bên dưới).
  */
 (function () {
-  var EXEC = 'https://script.google.com/macros/s/AKfycbxJVB3k5wti01S-Nalh_aoT3PE6CYlSufgm538ek0m5jeoEvwjDyL_zedHVyIEwExI/exec';
+  var EXEC_CT = 'https://script.google.com/macros/s/AKfycbxJVB3k5wti01S-Nalh_aoT3PE6CYlSufgm538ek0m5jeoEvwjDyL_zedHVyIEwExI/exec';
+  var EXEC_GC = 'https://script.google.com/macros/s/AKfycbwgk4nu4x-J2d3nMlrq5REGR1e3gWOnVaj5JIg2J8shdggprWZShHN5lMhSc3bQ3qg/exec';
   var T = window.TRANG || 'Index';
-  var TEN = {Index: 'Ca trưởng Huee Tini', QuanLyTrang: 'Quản lý Huee Tini', PhongHopTrang: 'Phòng họp Huee Tini', XepLichTrang: 'Xếp lịch Huee Tini'}[T];
+  var EXEC = T === 'GiaoCa' ? EXEC_GC : EXEC_CT;
+  var TEN = {Index: 'Ca trưởng Huee Tini', QuanLyTrang: 'Quản lý Huee Tini', PhongHopTrang: 'Phòng họp Huee Tini', XepLichTrang: 'Xếp lịch Huee Tini', GiaoCa: 'Giao ca Huee Tini'}[T];
   var KEY = 'src_' + T;
 
   function goi(b, lan) {
@@ -39,10 +42,13 @@
   window.google = {script: {run: mk(), host: {close: function () {}, setHeight: function () {}, origin: location.origin}}};
 
   function sua(h) {
-    h = h.split(EXEC + '?trang=quanly').join('/quanly/')
-      .split(EXEC + '?trang=phonghop').join('/phonghop/')
-      .split(EXEC + '?trang=xeplich').join('/xeplich/')
-      .split(EXEC).join('/');
+    h = h.split(EXEC_GC).join('/giaoca/')
+      .split(EXEC_CT + '?trang=quanly').join('/quanly/')
+      .split(EXEC_CT + '?trang=phonghop').join('/phonghop/')
+      .split(EXEC_CT + '?trang=xeplich').join('/xeplich/')
+      .split(EXEC_CT).join('/');
+    if (T === 'GiaoCa') // thanh quay lại app (trang giao ca không có thanh nút dưới đáy)
+      h = h.replace(/<body([^>]*)>/i, '<body$1><div style="background:#D3E4C5;padding:10px 14px;font:600 16px -apple-system,Roboto,Arial,sans-serif;padding-top:max(10px,env(safe-area-inset-top))"><a href="/" style="color:#2F4A2A;text-decoration:none">‹ Về app Việc ca</a></div>');
     var man = T === 'QuanLyTrang' ? '/quanly/manifest.json' : '/manifest.json';
     var ten = T === 'QuanLyTrang' ? 'QL Huee Tini' : 'Huee Tini';
     var dau = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' +
@@ -82,7 +88,12 @@
   window.addEventListener('DOMContentLoaded', function () {
     if (cache) {
       ve(cache);
-      layMoi().then(function (m) { if (m) baoMoi(); }, function () {});
+      document.addEventListener('input', function () { window.__daGo = 1; }, true);
+      layMoi().then(function (m) {
+        if (!m) return;
+        // Trang giao ca có số quỹ/danh sách tên: chưa gõ gì thì thay luôn bản mới, đã gõ thì chỉ báo
+        if (T === 'GiaoCa' && !window.__daGo) ve(m); else baoMoi();
+      }, function () {});
     } else {
       layMoi().then(function (m) { ve(m || localStorage.getItem(KEY)); }, loi);
     }
